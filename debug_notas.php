@@ -2,7 +2,7 @@
 // Script de debug para verificar las notas de salida
 session_start();
 
-require_once 'app/config/connect/ConnectDB.php';
+require_once __DIR__ . '/app/Config/Connect/ConnectDB.php';
 
 $db = (new App\Pirotecnicafenix\Config\Connect\ConnectDB())->getConnection();
 

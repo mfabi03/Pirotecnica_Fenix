@@ -3,7 +3,7 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-require_once 'app/config/connect/ConnectDB.php';
+require_once __DIR__ . '/app/Config/Connect/ConnectDB.php';
 
 use App\Pirotecnicafenix\Config\Connect\ConnectDB;
 
