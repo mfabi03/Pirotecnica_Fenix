@@ -1,5 +1,5 @@
 <?php
-// app/controller/ReporteCajaController.php
+// app/Controller/ReporteCajaController.php
 namespace App\Pirotecnicafenix\Controller;
 
 use App\Pirotecnicafenix\Model\ReporteCajaModel;

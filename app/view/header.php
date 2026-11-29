@@ -1,5 +1,10 @@
 <?php
-require_once dirname(__DIR__) . '/config/timezone.php';
+require_once dirname(__DIR__) . '/Config/timezone.php';
+if (!isset($baseUrl)) {
+    // Carpeta donde vive index.php ('' en la raíz del hosting, '/pirotecnica_fenix' en XAMPP).
+    $baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/.');
+    $baseUrl = preg_replace('#[^A-Za-z0-9_\-./~%]#', '', $baseUrl);
+}
 
 use App\Pirotecnicafenix\Helpers\PermisoHelper;
 
@@ -159,18 +164,18 @@ $renderMenu = static function (string $suffix) use ($tieneModulo, $currentUrl): 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema Pirotecnica Fénix</title>
-    <base href="/pirotecnica_fenix/">
+    <base href="<?= $baseUrl ?>/">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/pirotecnica_fenix/assets/css/estilo.css?v=<?= htmlspecialchars((string) (filemtime(dirname(__DIR__, 2) . '/assets/css/estilo.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
-    <link rel="stylesheet" href="/pirotecnica_fenix/assets/css/validaciones.css">
-    <link rel="stylesheet" href="/pirotecnica_fenix/assets/css/estilos_modulos.css?v=<?= htmlspecialchars((string) (filemtime(dirname(__DIR__, 2) . '/assets/css/estilos_modulos.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/estilo.css?v=<?= htmlspecialchars((string) (filemtime(dirname(__DIR__, 2) . '/assets/css/estilo.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/validaciones.css">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/estilos_modulos.css?v=<?= htmlspecialchars((string) (filemtime(dirname(__DIR__, 2) . '/assets/css/estilos_modulos.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <?php if (!empty($estilosModulo) && is_array($estilosModulo)): ?>
         <?php foreach ($estilosModulo as $estilo): ?>
-            <link rel="stylesheet" href="/pirotecnica_fenix/assets/css/<?= htmlspecialchars($estilo) ?>">
+            <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/<?= htmlspecialchars($estilo) ?>">
         <?php endforeach; ?>
     <?php endif; ?>
 </head>
