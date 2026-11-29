@@ -1,5 +1,5 @@
 <?php
-require_once dirname(__DIR__) . '/config/timezone.php';
+require_once dirname(__DIR__) . '/Config/timezone.php';
 
 use App\Pirotecnicafenix\Helpers\PermisoHelper;
 

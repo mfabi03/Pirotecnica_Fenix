@@ -1,6 +1,6 @@
 <?php
 // app/view/footer.php
-require_once dirname(__DIR__) . '/config/timezone.php';
+require_once dirname(__DIR__) . '/Config/timezone.php';
 ?>
             </div> <!-- Cierre content-wrapper -->
         </div> <!-- Cierre col-lg-10 col-12 -->
