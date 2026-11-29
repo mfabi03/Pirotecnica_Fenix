@@ -1,3 +1,10 @@
+<?php
+if (!isset($baseUrl)) {
+    // Carpeta donde vive index.php ('' en la raíz del hosting, '/pirotecnica_fenix' en XAMPP).
+    $baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/.');
+    $baseUrl = preg_replace('#[^A-Za-z0-9_\-./~%]#', '', $baseUrl);
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,15 +12,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Pirotecnia Fénix</title>
     
-    <link rel="stylesheet" href="../../pirotecnica_fenix/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../../pirotecnica_fenix/assets/css/estiloInicio.css">
-    <link rel="stylesheet" href="../../pirotecnica_fenix/assets/css/fuegos-artificiales.css?v=fullscreen-fireworks-2">
-    <link rel="stylesheet" href="../../pirotecnica_fenix/assets/css/login.css">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/estiloInicio.css">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/fuegos-artificiales.css?v=fullscreen-fireworks-2">
+    <link rel="stylesheet" href="<?= $baseUrl ?>/assets/css/login.css">
     
 </head>
 <body>
-    <img src="../../pirotecnica_fenix/assets/imagenes/fondo.jpg" 
+    <img src="<?= $baseUrl ?>/assets/imagenes/fondo.jpg" 
          alt="Fondo" 
          class="bg-image">
     <div class="overlay"></div>
@@ -78,9 +85,9 @@
         </div>
     </div>
 
-    <script src="../../pirotecnica_fenix/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="<?= $baseUrl ?>/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-fireworks@4/tsparticles.preset.fireworks.bundle.min.js" defer></script>
-    <script src="../../pirotecnica_fenix/assets/js/fuegos-artificiales.js?v=fullscreen-fireworks-2" defer></script>
-    <script src="../../pirotecnica_fenix/assets/js/login.js"></script>
+    <script src="<?= $baseUrl ?>/assets/js/fuegos-artificiales.js?v=fullscreen-fireworks-2" defer></script>
+    <script src="<?= $baseUrl ?>/assets/js/login.js"></script>
 </body>
 </html>

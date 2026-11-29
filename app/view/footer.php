@@ -1,6 +1,11 @@
 <?php
 // app/view/footer.php
 require_once dirname(__DIR__) . '/Config/timezone.php';
+if (!isset($baseUrl)) {
+    // Carpeta donde vive index.php ('' en la raíz del hosting, '/pirotecnica_fenix' en XAMPP).
+    $baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/.');
+    $baseUrl = preg_replace('#[^A-Za-z0-9_\-./~%]#', '', $baseUrl);
+}
 ?>
             </div> <!-- Cierre content-wrapper -->
         </div> <!-- Cierre col-lg-10 col-12 -->
@@ -43,20 +48,20 @@ SCRIPTS GLOBALES - ORDEN CRÍTICO
 <?php endif; ?>
 
 <!-- 3. Validador global -->
-<script src="/pirotecnica_fenix/assets/js/validaciones.jquery.js"></script>
+<script src="<?= $baseUrl ?>/assets/js/validaciones.jquery.js"></script>
 
 <!-- 4. Búsqueda en selects -->
-<script src="/pirotecnica_fenix/assets/js/select-search.js"></script>
+<script src="<?= $baseUrl ?>/assets/js/select-search.js"></script>
 
 <!-- 5. Scripts del módulo (los declara cada vista con $scriptsModulo) -->
 <?php if (!empty($scriptsModulo) && is_array($scriptsModulo)): ?>
     <?php foreach ($scriptsModulo as $script): ?>
-        <script src="/pirotecnica_fenix/assets/js/<?= htmlspecialchars($script) ?>"></script>
+        <script src="<?= $baseUrl ?>/assets/js/<?= htmlspecialchars($script) ?>"></script>
     <?php endforeach; ?>
 <?php endif; ?>
 
 <!-- 6. Toasts / alertas / confirmación global -->
-<script src="/pirotecnica_fenix/assets/js/global.js?v=<?= htmlspecialchars((string) (filemtime(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'global.js')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"></script>
+<script src="<?= $baseUrl ?>/assets/js/global.js?v=<?= htmlspecialchars((string) (filemtime(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'global.js')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"></script>
 
 
 </body>
