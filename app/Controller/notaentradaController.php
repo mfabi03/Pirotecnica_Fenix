@@ -4,6 +4,7 @@ namespace App\Pirotecnicafenix\Controller;
 
 use App\Pirotecnicafenix\Model\NotaentradaModel;
 use App\Pirotecnicafenix\Model\ProductoModel;
+use App\Pirotecnicafenix\Model\CategoriaModel;
 use App\Pirotecnicafenix\Model\ProveedoresModel;
 use App\Pirotecnicafenix\Helpers\PermisoHelper;
 use App\Pirotecnicafenix\Traits\ValidadorTrait;
@@ -40,7 +41,7 @@ $puede_editar   = $permisoHelper->tienePermiso($id_rol_actual, 'Notas de Entrada
 $puede_eliminar = $permisoHelper->tienePermiso($id_rol_actual, 'Notas de Entrada', 'eliminar');
 
 $error = null; $success = null; $nota = null;
-$notas = []; $productos = []; $proveedores = []; $resumen = []; $tipo_mensaje = '';
+$notas = []; $productos = []; $proveedores = []; $categorias = []; $resumen = []; $tipo_mensaje = '';
 $rutaRaiz = dirname(__DIR__, 2);
 
 /* ============================================================
@@ -226,6 +227,11 @@ if ($type === 'create') {
     try {
         $productos = $modelo->obtenerProductos();
         $proveedores = $modelo->obtenerProveedores();
+        // Categorías activas para el modal de "Registrar Producto Rápido"
+        $categorias = array_values(array_filter(
+            (new CategoriaModel())->obtenerCategorias(),
+            fn($c) => (int)($c['eliminado'] ?? 0) === 0
+        ));
     } catch (Exception $e) { die("ERROR al obtener datos: " . $e->getMessage()); }
     require_once $baseViewPath . "/registroNotaEntradaView.php"; exit();
 }
