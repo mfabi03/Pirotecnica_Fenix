@@ -189,9 +189,9 @@ class ReportesModel extends ConnectDB
                     ) AS t";
         } else {
             $sql = "SELECT * FROM (
-                        SELECT * FROM ({$sqlEntrada}) AS t1 WHERE t1.estado_anulado = 0
+                        SELECT * FROM ({$sqlEntrada}) AS t1
                         UNION ALL
-                        SELECT * FROM ({$sqlSalida}) AS t2 WHERE t2.estado_anulado = 0
+                        SELECT * FROM ({$sqlSalida}) AS t2
                         UNION ALL
                         SELECT * FROM ({$sqlCierre}) AS t3
                     ) AS t";
